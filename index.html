@@ -275,6 +275,20 @@
     #globeViz { width: 100%; height: 350px; cursor: grab; }
     #globeViz:active { cursor: grabbing; }
 
+    .catalogue-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .see-all { color: var(--primary); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.95rem; }
+    .see-all:hover { text-decoration: underline; }
+    .catalogue-intro { color: var(--text-light); margin: -1rem 0 1.5rem; }
+    .cat-tile-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 3rem; }
+    .cat-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; text-decoration: none; color: var(--text-main); display: flex; flex-direction: column; transition: var(--transition); }
+    .cat-tile:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 14px 28px rgba(204,68,0,0.15); }
+    .cat-tile-img { height: 170px; background: #fff; overflow: hidden; border-bottom: 3px solid var(--primary); }
+    .cat-tile-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.5s ease; }
+    .cat-tile:hover .cat-tile-img img { transform: scale(1.08); }
+    .cat-tile-body { padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+    .cat-tile-body strong { font-size: 0.95rem; color: var(--dark); line-height: 1.3; }
+    .cat-tile-body span { font-size: 0.8rem; color: var(--primary); font-weight: 700; display: inline-flex; align-items: center; gap: 0.25rem; }
+    @media (max-width: 1024px) { .cat-tile-grid { grid-template-columns: repeat(2, 1fr); } }
     .industry-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 4rem; }
     .industry-card { height: 180px; position: relative; border-radius: 8px; overflow: hidden; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
     .industry-card img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
@@ -522,6 +536,12 @@
       
       <div class="industry-grid">
         <div class="industry-card">
+          <img src="web_assets/products/new_foam_gun.jpg" alt="Home and DIY" loading="lazy" decoding="async">
+          <div class="industry-overlay">
+            <h4>Home & DIY</h4>
+          </div>
+        </div>
+        <div class="industry-card">
           <img src="https://images.pexels.com/photos/3806249/pexels-photo-3806249.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Automotive Repair" loading="lazy" decoding="async">
           <div class="industry-overlay">
             <h4>Automotive & Repair</h4>
@@ -539,39 +559,47 @@
             <h4>Aerospace & Energy</h4>
           </div>
         </div>
-        <div class="industry-card">
-          <img src="web_assets/products/new_foam_gun.jpg" alt="Home and DIY" loading="lazy" decoding="async">
-          <div class="industry-overlay">
-            <h4>Home & DIY</h4>
-          </div>
-        </div>
       </div>
 
-      <div class="content-header">
-        <h2 class="content-title">Featured Machinery</h2>
+      <div class="content-header catalogue-head">
+        <h2 class="content-title">Explore the 2026 Catalogue</h2>
+        <a href="catalogue2026.html" class="see-all">All 21 chapters &middot; 447 products <i data-lucide="arrow-right" style="width:16px;"></i></a>
       </div>
-      
-      <div class="product-grid">
-        <div class="product-card">
-          <div class="img-wrap"><img src="photos/IndustrialBenchVise.png" alt="Bench Vise" loading="lazy" decoding="async"></div>
-          <div class="product-name">Heavy Duty Bench Vise</div>
-          <a href="contact.html" class="btn-rfq">Request Quote <i data-lucide="arrow-right" style="width: 16px;"></i></a>
-        </div>
-        <div class="product-card">
-          <div class="img-wrap"><img src="photos/CableDrunAuger.png" alt="Drum Auger" loading="lazy" decoding="async"></div>
-          <div class="product-name">Cable Drum Auger</div>
-          <a href="contact.html" class="btn-rfq">Request Quote <i data-lucide="arrow-right" style="width: 16px;"></i></a>
-        </div>
-        <div class="product-card">
-          <div class="img-wrap"><img src="photos/measuring_tape.jpg" alt="Tape Measure" loading="lazy" decoding="async"></div>
-          <div class="product-name">Nylon Coated Tape Measure</div>
-          <a href="contact.html" class="btn-rfq">Request Quote <i data-lucide="arrow-right" style="width: 16px;"></i></a>
-        </div>
-        <div class="product-card">
-          <div class="img-wrap"><img src="photos/Flashlights.png" alt="Flashlights" loading="lazy" decoding="async"></div>
-          <div class="product-name">Industrial LED Flashlights</div>
-          <a href="contact.html" class="btn-rfq">Request Quote <i data-lucide="arrow-right" style="width: 16px;"></i></a>
-        </div>
+      <p class="catalogue-intro">Every product from our 2026 catalogue, page by page, with its item numbers. Search any CP number to find it instantly.</p>
+
+      <div class="cat-tile-grid">
+        <a class="cat-tile" href="catalogue2026.html#ratchet-socket-sets">
+          <div class="cat-tile-img"><img src="web_assets/catalog2026/CP11001.jpg" alt="Ratchet Socket Sets catalogue page" loading="lazy" decoding="async"></div>
+          <div class="cat-tile-body"><strong>Ratchet Socket Sets</strong><span>10 item numbers <i data-lucide="arrow-right" style="width:14px;"></i></span></div>
+        </a>
+        <a class="cat-tile" href="catalogue2026.html#pliers">
+          <div class="cat-tile-img"><img src="web_assets/catalog2026/CP13001.jpg" alt="Pliers catalogue page" loading="lazy" decoding="async"></div>
+          <div class="cat-tile-body"><strong>Pliers</strong><span>104 item numbers <i data-lucide="arrow-right" style="width:14px;"></i></span></div>
+        </a>
+        <a class="cat-tile" href="catalogue2026.html#adjustable-wrenches-spanners">
+          <div class="cat-tile-img"><img src="web_assets/catalog2026/CP15001.jpg" alt="Adjustable Wrenches &amp; Spanners catalogue page" loading="lazy" decoding="async"></div>
+          <div class="cat-tile-body"><strong>Adjustable Wrenches &amp; Spanners</strong><span>439 item numbers <i data-lucide="arrow-right" style="width:14px;"></i></span></div>
+        </a>
+        <a class="cat-tile" href="catalogue2026.html#screwdrivers">
+          <div class="cat-tile-img"><img src="web_assets/catalog2026/CP16001.jpg" alt="Screwdrivers catalogue page" loading="lazy" decoding="async"></div>
+          <div class="cat-tile-body"><strong>Screwdrivers</strong><span>489 item numbers <i data-lucide="arrow-right" style="width:14px;"></i></span></div>
+        </a>
+        <a class="cat-tile" href="catalogue2026.html#hammers-axes">
+          <div class="cat-tile-img"><img src="web_assets/catalog2026/CP14001.jpg" alt="Hammers &amp; Axes catalogue page" loading="lazy" decoding="async"></div>
+          <div class="cat-tile-body"><strong>Hammers &amp; Axes</strong><span>100 item numbers <i data-lucide="arrow-right" style="width:14px;"></i></span></div>
+        </a>
+        <a class="cat-tile" href="catalogue2026.html#measuring-tools">
+          <div class="cat-tile-img"><img src="web_assets/catalog2026/CP17001.jpg" alt="Measuring Tools catalogue page" loading="lazy" decoding="async"></div>
+          <div class="cat-tile-body"><strong>Measuring Tools</strong><span>165 item numbers <i data-lucide="arrow-right" style="width:14px;"></i></span></div>
+        </a>
+        <a class="cat-tile" href="catalogue2026.html#drawer-tool-cabinets">
+          <div class="cat-tile-img"><img src="web_assets/catalog2026/CP12001.jpg" alt="Drawer Tool Cabinets catalogue page" loading="lazy" decoding="async"></div>
+          <div class="cat-tile-body"><strong>Drawer Tool Cabinets</strong><span>8 item numbers <i data-lucide="arrow-right" style="width:14px;"></i></span></div>
+        </a>
+        <a class="cat-tile" href="catalogue2026.html#drills-and-hole-saws">
+          <div class="cat-tile-img"><img src="web_assets/catalog2026/CP301001.jpg" alt="Drills and Hole Saws catalogue page" loading="lazy" decoding="async"></div>
+          <div class="cat-tile-body"><strong>Drills and Hole Saws</strong><span>474 item numbers <i data-lucide="arrow-right" style="width:14px;"></i></span></div>
+        </a>
       </div>
 
       <div class="oem-banner">
