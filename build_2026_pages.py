@@ -159,7 +159,7 @@ def get_header(active_nav):
         <li><a href="../news.html">News</a></li>
         <li><a href="../products.html">Products</a></li>
         <li><a href="index.html" class="{'active' if active_nav == 'new' else ''}">New Products</a></li>
-        <li><a href="../web_assets/docs/cpower_iso_9001_certificate.pdf" target="_blank">Download</a></li>
+        <li><a href="../web_assets/docs/CPOWER_Catalogue_2026.pdf" target="_blank">Download</a></li>
         <li><a href="../contact.html">Contact us</a></li>
       </ul>
     </div>

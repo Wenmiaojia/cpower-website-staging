@@ -92,7 +92,7 @@ header_html = """
         <li><a href="news.html" class="active">News</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="new_products/index.html">New Products</a></li>
-        <li><a href="web_assets/docs/cpower_iso_9001_certificate.pdf" target="_blank">Download</a></li>
+        <li><a href="web_assets/docs/CPOWER_Catalogue_2026.pdf" target="_blank">Download</a></li>
         <li><a href="contact.html">Contact us</a></li>
       </ul>
     </div>
@@ -102,7 +102,7 @@ header_html = """
 footer_html = """
   <footer>
     <div class="footer-links">
-      <a href="index.html">Home</a> ｜ <a href="about.html">About us</a> ｜ <a href="news.html">News</a> ｜ <a href="products.html">Products</a> ｜ <a href="new_products/index.html">New products</a> ｜ <a href="web_assets/docs/cpower_iso_9001_certificate.pdf" target="_blank">Download</a> ｜ <a href="contact.html">Contact us</a>
+      <a href="index.html">Home</a> ｜ <a href="about.html">About us</a> ｜ <a href="news.html">News</a> ｜ <a href="products.html">Products</a> ｜ <a href="new_products/index.html">New products</a> ｜ <a href="web_assets/docs/CPOWER_Catalogue_2026.pdf" target="_blank">Download</a> ｜ <a href="contact.html">Contact us</a>
     </div>
     <div style="font-size: 0.9rem;">Copyright &copy; 2026 CPOWER. All rights reserved.</div>
   </footer>

@@ -153,7 +153,7 @@ def get_global_header(root_path):
         <li><a href="{root_path}news.html">News</a></li>
         <li><a href="{root_path}products.html" class="active">Products</a></li>
         <li><a href="{root_path}new_products/index.html">New Products</a></li>
-        <li><a href="{root_path}web_assets/docs/cpower_iso_9001_certificate.pdf" target="_blank">Download</a></li>
+        <li><a href="{root_path}web_assets/docs/CPOWER_Catalogue_2026.pdf" target="_blank">Download</a></li>
         <li><a href="{root_path}contact.html">Contact us</a></li>
       </ul>
     </div>
@@ -169,7 +169,7 @@ def get_global_footer(root_path):
       <a href="{root_path}news.html">News</a> ｜ 
       <a href="{root_path}products.html">Products</a> ｜ 
       <a href="{root_path}new_products/index.html">New products</a> ｜ 
-      <a href="{root_path}web_assets/docs/cpower_iso_9001_certificate.pdf" target="_blank">Download</a> ｜ 
+      <a href="{root_path}web_assets/docs/CPOWER_Catalogue_2026.pdf" target="_blank">Download</a> ｜ 
       <a href="{root_path}contact.html">Contact us</a>
     </div>
     <div style="font-size: 0.9rem;">Copyright &copy; 2026 CPOWER. All rights reserved.</div>
