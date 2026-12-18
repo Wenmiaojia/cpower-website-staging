@@ -3,7 +3,8 @@
 build_catalog2026_page.py
 Builds products.html (the Products page) from web_assets/catalog2026/products.json (made by
 build_catalog2026_blocks.py): one section per catalogue chapter, each product
-shown as its catalogue block with its item numbers, plus an item-number search.
+shown as its catalogue block with its item numbers, plus a search by product name or
+item number and an in-page viewer (the site menu stays visible while a product is open).
 Header, footer and styles are taken from products.html so the page matches the site.
 """
 import html, json, re
@@ -78,6 +79,33 @@ extra_css = """
     .item-page { font-size: 0.78rem; color: var(--text-light); margin-top: 0.25rem; }
     .btn-quote { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 6px; white-space: nowrap; }
     .btn-quote:hover { background: var(--primary-hover); }
+    .search-bar { display: flex; align-items: center; gap: 0.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 1rem; margin-bottom: 2rem; }
+    .search-bar:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(204,68,0,0.15); }
+    .search-bar svg { width: 20px; height: 20px; color: var(--text-light); flex: none; }
+    .search-bar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 1rem; padding: 0.35rem 0; color: var(--text-main); }
+    .search-bar .search-status { margin: 0; min-height: 0; white-space: nowrap; }
+    @media (max-width: 1024px) { .search-bar { display: none; } }   /* on phones the sidebar search sits at the top already */
+    .catalogue-item > a { display: block; cursor: zoom-in; }
+    .viewer { position: fixed; left: 0; right: 0; bottom: 0; top: 80px; z-index: 90; background: rgba(15,23,42,0.78); display: flex; justify-content: center; padding: 1rem; }
+    .viewer[hidden] { display: none; }
+    .viewer-panel { background: var(--surface); border-radius: 12px; width: 100%; max-width: 1300px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.35); }
+    .viewer-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+    .viewer-back { display: inline-flex; align-items: center; gap: 0.4rem; font: inherit; font-weight: 700; font-size: 0.9rem; color: var(--dark); background: var(--bg-body); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.9rem; cursor: pointer; white-space: nowrap; }
+    .viewer-back:hover { border-color: var(--primary); color: var(--primary); }
+    .viewer-back svg { width: 16px; height: 16px; }
+    .viewer-title { flex: 1; min-width: 180px; }
+    .viewer-title strong { display: block; font-size: 1rem; font-weight: 800; color: var(--dark); }
+    .viewer-title span { font-size: 0.8rem; color: var(--text-light); }
+    .viewer-nav { display: flex; align-items: center; gap: 0.5rem; }
+    .viewer-nav button { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; color: var(--dark); }
+    .viewer-nav button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .viewer-nav button:disabled { opacity: 0.35; cursor: default; }
+    .viewer-nav svg { width: 18px; height: 18px; }
+    .viewer-nav .btn-quote { margin: 0; }
+    .viewer-body { flex: 1; overflow: auto; padding: 1rem; background: #fff; text-align: center; }
+    .viewer-body img { max-width: 100%; height: auto; cursor: zoom-in; }
+    .viewer-body.zoom img { max-width: none; cursor: zoom-out; }
+    @media (max-width: 640px) { .viewer { padding: 0; } .viewer-panel { border-radius: 0; } .viewer-title { order: 3; flex-basis: 100%; } }
   </style>
 """
 
@@ -92,8 +120,8 @@ for p in products:
     chapters[-1][1].append(p)
 
 side = ['<aside class="sidebar">',
-        '  <div class="sidebar-title">Find by Item No.</div>',
-        '  <input id="itemSearch" class="item-search" type="search" placeholder="e.g. CP13047" autocomplete="off" aria-label="Search by item number or product name">',
+        '  <div class="sidebar-title">Search Products</div>',
+        '  <input id="itemSearch" class="item-search" type="search" placeholder="Name or item no." autocomplete="off" aria-label="Search by product name or item number">',
         '  <div id="searchStatus" class="search-status"></div>',
         '  <div class="sidebar-title">Catalogue Chapters</div>',
         '  <ul class="cat-menu chapter-list">']
@@ -106,7 +134,10 @@ side += ['  </ul>',
          '  </div>',
          '</aside>']
 
-content = ['<section class="content">']
+content = ['<section class="content">',
+           '  <div class="search-bar"><i data-lucide="search"></i>'
+           '<input id="nameSearch" type="search" placeholder="Search by product name or item number, e.g. pliers, hole saw, CP13047" autocomplete="off" aria-label="Search by product name or item number">'
+           '<span id="searchStatusTop" class="search-status"></span></div>']
 for name, items in chapters:
     n = sum(len(p["items"]) for p in items)
     pages = [p["catalogue_page"] for p in items if p["catalogue_page"]]
@@ -120,7 +151,7 @@ for name, items in chapters:
         page = f'<div class="item-page">Catalogue page {p["catalogue_page"]}</div>' if p["catalogue_page"] else ""
         content.append(
             f'    <article class="catalogue-item" id="{p["items"][0]}" data-items="{" ".join(p["items"])}" data-name="{html.escape(p["name"].lower())}">\n'
-            f'      <a href="{p["image"]}" target="_blank" title="Open full size"><img src="{p["image"]}" alt="{html.escape(alt)}" loading="lazy" decoding="async"></a>\n'
+            f'      <a href="{p["image"]}" title="View larger"><img src="{p["image"]}" alt="{html.escape(alt)}" loading="lazy" decoding="async"></a>\n'
             f'      <div class="item-meta">\n'
             f'        <div><h3>{html.escape(p["name"])}</h3><div class="item-codes">{codes}</div>{page}</div>\n'
             f'        <a class="btn-quote" href="contact.html?item={p["items"][0]}">Request Quote</a>\n'
@@ -129,42 +160,131 @@ for name, items in chapters:
     content.append('  </div>')
 content.append('</section>')
 
-script = """
+viewer_html = """
+  <div id="viewer" class="viewer" hidden role="dialog" aria-label="Product detail">
+    <div class="viewer-panel">
+      <div class="viewer-bar">
+        <button type="button" class="viewer-back" id="viewerClose"><i data-lucide="arrow-left"></i> Back to products</button>
+        <div class="viewer-title"><strong id="viewerName"></strong><span id="viewerCodes"></span></div>
+        <div class="viewer-nav">
+          <button type="button" id="viewerPrev" aria-label="Previous product" title="Previous product"><i data-lucide="chevron-left"></i></button>
+          <button type="button" id="viewerNext" aria-label="Next product" title="Next product"><i data-lucide="chevron-right"></i></button>
+          <a id="viewerQuote" class="btn-quote" href="contact.html">Request Quote</a>
+        </div>
+      </div>
+      <div class="viewer-body" id="viewerBody"><img id="viewerImg" alt=""></div>
+    </div>
+  </div>
+"""
+
+script = r"""
   <script>
     (function () {
-      const input = document.getElementById('itemSearch');
-      const status = document.getElementById('searchStatus');
+      const inputs = [document.getElementById('itemSearch'), document.getElementById('nameSearch')];
+      const statuses = [document.getElementById('searchStatus'), document.getElementById('searchStatusTop')];
       const cards = [...document.querySelectorAll('.catalogue-item')];
       const chapters = [...document.querySelectorAll('.catalogue-chapter')];
-      function run(q) {
-        q = q.trim().toUpperCase().replace(/\\s+/g, '');
+      const norm = s => s.toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
+      // each product can be found by its name or any of its item numbers; when no product name
+      // matches, the chapter name counts too (so a chapter word still finds that chapter's products)
+      cards.forEach(c => {
+        c._codes = [...c.querySelectorAll('.item-codes code')];
+        c._name = ' ' + norm(c.dataset.name) + ' ';
+        c._all = c._name + norm(c.closest('.catalogue-chapter').querySelector('h2').textContent) + ' ';
+      });
+      const wordHit = (text, w) => text.includes(w) || (w.length > 3 && w.endsWith('ES') && text.includes(w.slice(0, -2)))
+                                                   || (w.length > 3 && w.endsWith('S') && text.includes(w.slice(0, -1)));
+      function run(raw) {
+        const words = norm(raw).split(' ').filter(Boolean), q = words.join('');
+        const byName = c => words.every(w => wordHit(c._name, w));
+        const field = q && cards.some(byName) ? '_name' : '_all';
         let shown = 0, first = null;
         cards.forEach(c => {
-          const codes = [...c.querySelectorAll('.item-codes code')];
-          const hitCodes = q ? codes.filter(x => x.textContent.includes(q)) : [];
-          const hit = !q || hitCodes.length || c.dataset.name.toUpperCase().replace(/\\s+/g, '').includes(q);
+          const hitCodes = q && /[0-9]/.test(q) ? c._codes.filter(x => x.textContent.includes(q)) : [];
+          const hit = !q || hitCodes.length || words.every(w => wordHit(c[field], w));
           c.style.display = hit ? '' : 'none';
           c.classList.toggle('hit', !!q && hit);
-          codes.forEach(x => x.classList.toggle('match', hitCodes.includes(x)));
+          c._codes.forEach(x => x.classList.toggle('match', hitCodes.includes(x)));
           if (hit) { shown++; if (!first) first = c; }
         });
         chapters.forEach(ch => { ch.style.display = [...ch.querySelectorAll('.catalogue-item')].some(c => c.style.display !== 'none') ? '' : 'none'; });
-        status.textContent = q ? (shown ? shown + ' product' + (shown > 1 ? 's' : '') + ' found' : 'No product with that item number') : '';
+        const msg = q ? (shown ? shown + ' product' + (shown > 1 ? 's' : '') + ' found' : 'No matching product') : '';
+        statuses.forEach(s => { s.textContent = msg; });
         return first;
       }
-      input.addEventListener('input', () => run(input.value));
-      input.addEventListener('keydown', e => { if (e.key === 'Enter') { const f = run(input.value); if (f) f.scrollIntoView({ behavior: 'smooth' }); } });
+      inputs.forEach(input => {
+        input.addEventListener('input', () => { inputs.forEach(o => { if (o !== input) o.value = input.value; }); run(input.value); });
+        input.addEventListener('keydown', e => { if (e.key === 'Enter') { const f = run(input.value); if (f) f.scrollIntoView({ behavior: 'smooth' }); } });
+      });
+
+      // a product opens inside this page, below the site menu, so the menu stays in reach
+      const viewer = document.getElementById('viewer'), vBody = document.getElementById('viewerBody');
+      const vImg = document.getElementById('viewerImg'), vName = document.getElementById('viewerName');
+      const vCodes = document.getElementById('viewerCodes'), vQuote = document.getElementById('viewerQuote');
+      const vPrev = document.getElementById('viewerPrev'), vNext = document.getElementById('viewerNext');
+      const siteHeader = document.querySelector('header');
+      let current = null, pushed = false;
+      const visible = () => cards.filter(c => c.style.display !== 'none');
+      function show(card) {
+        current = card;
+        const img = card.querySelector('img'), codes = card.dataset.items.split(' ');
+        vImg.src = img.getAttribute('src'); vImg.alt = img.alt;
+        vName.textContent = card.querySelector('h3').textContent;
+        const page = card.querySelector('.item-page');
+        vCodes.textContent = (codes.length > 5 ? codes.slice(0, 5).join(', ') + ' and ' + (codes.length - 5) + ' more' : codes.join(', '))
+                             + (page ? ' \u00b7 ' + page.textContent : '');
+        vQuote.href = 'contact.html?item=' + codes[0];
+        vBody.classList.remove('zoom'); vBody.scrollTop = 0; vBody.scrollLeft = 0;
+        const list = visible(), i = list.indexOf(card);
+        vPrev.disabled = i <= 0; vNext.disabled = i < 0 || i >= list.length - 1;
+      }
+      function step(d) { const list = visible(), n = list[list.indexOf(current) + d]; if (n) show(n); }
+      function place() { viewer.style.top = Math.max(0, Math.round(siteHeader.getBoundingClientRect().bottom)) + 'px'; }
+      function open(card) {
+        const bar = window.innerWidth - document.documentElement.clientWidth;   // keep the page from shifting when the scrollbar goes
+        place(); show(card); viewer.hidden = false;
+        document.documentElement.style.overflow = 'hidden'; document.body.style.paddingRight = bar ? bar + 'px' : '';
+        if (!pushed) { history.pushState({ viewer: true }, ''); pushed = true; }   // the phone's Back button closes the viewer
+      }
+      function close(fromBackButton) {
+        if (viewer.hidden) return;
+        viewer.hidden = true;
+        document.documentElement.style.overflow = ''; document.body.style.paddingRight = '';
+        if (current) current.scrollIntoView({ block: 'center' });
+        const wasPushed = pushed; pushed = false;
+        if (wasPushed && !fromBackButton) history.back();
+      }
+      document.querySelector('.content').addEventListener('click', e => {
+        const link = e.target.closest('.catalogue-item > a');
+        if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+        e.preventDefault(); open(link.parentElement);
+      });
+      document.getElementById('viewerClose').addEventListener('click', () => close(false));
+      viewer.addEventListener('click', e => { if (e.target === viewer) close(false); });
+      vPrev.addEventListener('click', () => step(-1));
+      vNext.addEventListener('click', () => step(1));
+      vImg.addEventListener('click', () => vBody.classList.toggle('zoom'));
+      window.addEventListener('popstate', () => close(true));
+      window.addEventListener('resize', () => { if (!viewer.hidden) place(); });
+      document.addEventListener('keydown', e => {
+        if (viewer.hidden) return;
+        if (e.key === 'Escape') close(false);
+        else if (e.key === 'ArrowLeft') step(-1);
+        else if (e.key === 'ArrowRight') step(1);
+      });
+
       // links like products.html?item=CP13047 open on that product
       const CATEGORY_TO_CHAPTER = { sockets: 'ratchet-socket-sets', bits: 'bits-bit-sets', cabinets: 'drawer-tool-cabinets',
         pliers: 'pliers', hammers: 'hammers-axes', wrenches: 'adjustable-wrenches-spanners', screwdrivers: 'screwdrivers',
         measuring: 'measuring-tools', flashlights: 'flashlights', shifting: 'shifting-tools' };
-      const chapter = document.getElementById(CATEGORY_TO_CHAPTER[new URLSearchParams(location.search).get('category')] || '');
+      const params = new URLSearchParams(location.search);
+      const chapter = document.getElementById(CATEGORY_TO_CHAPTER[params.get('category')] || '');
       if (chapter) {
         chapter.scrollIntoView();
         window.addEventListener('load', () => chapter.scrollIntoView());   // re-align once pictures above have loaded
       }
-      const want = new URLSearchParams(location.search).get('item');
-      if (want) { input.value = want; const f = run(want); if (f) f.scrollIntoView(); }
+      const want = params.get('item') || params.get('q');
+      if (want) { inputs.forEach(i => { i.value = want; }); const f = run(want); if (f) f.scrollIntoView(); }
     })();
   </script>
 """
@@ -188,7 +308,7 @@ page = (head + extra_css + "</head>\n" + top + """
 """ + "\n".join("    " + l for l in side) + "\n" + "\n".join("    " + l for l in content) + """
   </main>
 
-  """ + footer + """
+  """ + footer + viewer_html + """
   <script>lucide.createIcons();</script>
 """ + script + "</body>\n</html>\n")
 

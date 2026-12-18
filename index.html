@@ -320,6 +320,8 @@
     .news-strip { display: flex; align-items: center; justify-content: space-between; background: var(--surface); padding: 2rem; border-radius: 0 12px 12px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.02); text-decoration: none; transition: var(--transition); margin-bottom: 2rem; border: 1px solid var(--border); border-left: 4px solid var(--primary); }
     .news-strip:hover { box-shadow: 0 15px 30px rgba(0,0,0,0.06); transform: translateX(8px); border-color: var(--primary); }
     .news-content { max-width: 80%; }
+    .news-thumb { flex: none; width: 210px; height: 140px; object-fit: cover; border-radius: 8px; margin-right: 1.75rem; }
+    .news-strip .news-content { flex: 1; }
     .news-date { color: var(--primary); font-weight: 700; font-size: 0.85rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
     .news-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--dark); }
     .news-excerpt { color: var(--text-light); font-size: 1rem; line-height: 1.6; }
@@ -358,6 +360,7 @@
       .cert-logos { flex-direction: column; gap: 1rem; }
       .news-strip { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
       .news-content { max-width: 100%; }
+      .news-thumb { width: 100%; height: auto; margin-right: 0; }
       .slider-container { height: 500px; }
       .slide-title { font-size: 2.2rem; }
       .slider-btn { display: none; }
@@ -396,18 +399,18 @@
     
     <div class="slider-track" id="sliderTrack">
       <div class="slide">
+        <img src="web_assets/fairs/2026_autumn_canton_fair.jpg" alt="CPOWER booth at the 2026 Autumn Canton Fair" style="object-position: center 12%;">
+        <div class="slide-content">
+          <div class="slide-title">2026 Autumn Canton Fair</div>
+          <p class="slide-desc">Our booth at the 140th China Import and Export Fair in Guangzhou.</p>
+        </div>
+      </div>
+      <div class="slide">
         <!-- FIXED: Swapped broken external link for your local factory photo -->
         <img src="web_assets/factory/factory_floor_2.jpg" alt="Precision Machining">
         <div class="slide-content">
           <h1 class="slide-title">Precision Engineered Tools</h1>
           <p class="slide-desc">Delivering high-torque performance to B2B professionals globally.</p>
-        </div>
-      </div>
-      <div class="slide">
-        <img src="web_assets/fairs/2018_koln.jpg" alt="CPOWER Exhibition Booth">
-        <div class="slide-content">
-          <div class="slide-title">International Trade Exhibitions</div>
-          <p class="slide-desc">Connecting with wholesale partners at the world's premier hardware fairs.</p>
         </div>
       </div>
       <div class="slide">
@@ -631,11 +634,12 @@
       </div>
       
       <a href="news_canton_autumn_2026.html" class="news-strip">
+        <img class="news-thumb" src="web_assets/fairs/2026_autumn_canton_fair.jpg" alt="CPOWER booth at the 2026 Autumn Canton Fair" loading="lazy" decoding="async">
         <div class="news-content">
           <div class="news-date">Exhibition &middot; October 2026</div>
           <div class="news-title">2026 Autumn Canton Fair</div>
           <div class="news-excerpt">
-            CPOWER Tools exhibited our 2026 range at the 140th China Import and Export Fair in Guangzhou. Click here for highlights &mdash; photos coming soon.
+            CPOWER Tools exhibited our 2026 range at the 140th China Import and Export Fair in Guangzhou, at booth 13.2C01-02. Click here for the photo and highlights.
           </div>
         </div>
         <div class="news-arrow">

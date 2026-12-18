@@ -129,9 +129,9 @@ articles = [
         "filename": "news_canton_autumn_2026.html",
         "title": "CPOWER at the 2026 Autumn Canton Fair",
         "date": "OCTOBER 2026",
-        "image": "web_assets/fairs/2026_autumn_canton_fair.jpg",  # placeholder until the fair photos arrive
-        "excerpt": "CPOWER Tools exhibited our 2026 range at the 140th China Import and Export Fair (Canton Fair) in Guangzhou this autumn. Photos and highlights coming soon.",
-        "content": "<p>This autumn CPOWER Tools returned to Guangzhou for the 140th China Import and Export Fair (Canton Fair), presenting our 2026 range of hand tools, power tool accessories and hardware to distributors, wholesalers and retailers from around the world.</p><p>Visitors could explore the products in our new 2026 catalogue &mdash; now also <a href='products.html'>online, searchable by item number</a> &mdash; and talk to our export team about OEM/ODM projects, custom packaging, logo printing and bulk orders.</p><p>Photos and highlights from the fair will be added here shortly. If we met at the fair, or you would like a quotation for any item, <a href='contact.html'>contact our team</a>.</p>"
+        "image": "web_assets/fairs/2026_autumn_canton_fair.jpg",
+        "excerpt": "CPOWER Tools exhibited our 2026 range at the 140th China Import and Export Fair (Canton Fair) in Guangzhou this autumn, at booth 13.2C01-02.",
+        "content": "<p>This autumn CPOWER Tools returned to Guangzhou for the 140th China Import and Export Fair (Canton Fair), presenting our 2026 range of hand tools, power tool accessories and hardware to distributors, wholesalers and retailers from around the world.</p><p>Our booth, 13.2C01-02, showed the range wall to wall: saw blades and cutting discs, hand saws, wrenches, pliers, bit sets and masonry drills.</p><p>Visitors could explore the products in our new 2026 catalogue &mdash; now also <a href='products.html'>online, searchable by product name or item number</a> &mdash; and talk to our export team about OEM/ODM projects, custom packaging, logo printing and bulk orders.</p><p>If we met at the fair, or you would like a quotation for any item, <a href='contact.html'>contact our team</a>.</p>"
     },
     {
         "filename": "news_canton_2026.html",
