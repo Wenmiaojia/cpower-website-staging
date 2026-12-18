@@ -156,7 +156,6 @@ def get_global_header(root_path):
         <li><a href="{root_path}about.html">About us</a></li>
         <li><a href="{root_path}news.html">News</a></li>
         <li><a href="{root_path}products.html" class="active">Products</a></li>
-        <li><a href="{root_path}catalogue2026.html">2026 Catalogue</a></li>
         <li><a href="{root_path}new_products/index.html">New Products</a></li>
         <li><a href="{root_path}web_assets/docs/CPOWER_Catalogue_2026.pdf" target="_blank">Download</a></li>
         <li><a href="{root_path}contact.html">Contact us</a></li>
@@ -315,6 +314,7 @@ master_page_html = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
   <title>Products Directory | CPOWER TOOLS</title>
   {head_tags('', 'Products Directory | CPOWER TOOLS', 'Browse the CPOWER Tools catalogue: ratchet and socket sets, bits, pliers, hammers, wrenches, screwdrivers, measuring tools and tool cabinets for wholesale and OEM supply.')}
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -332,7 +332,7 @@ master_page_html = f"""<!DOCTYPE html>
       <div class="breadcrumbs">
         <a href="index.html">Home</a> &nbsp;/&nbsp; <span>Products</span>
       </div>
-      <a href="catalogue2026.html" class="header-cta">Browse the full 2026 Catalogue &middot; 447 products, search by item number &rarr;</a>
+      <a href="products.html" class="header-cta">Browse the full 2026 Catalogue &middot; 447 products, search by item number &rarr;</a>
     </div>
   </div>
 
@@ -429,7 +429,8 @@ master_page_html = f"""<!DOCTYPE html>
 </body>
 </html>"""
 
-with open("products.html", "w", encoding="utf-8") as f:
+# products.html is now the 2026 catalogue (build_catalog2026_page.py); this older directory is kept as products_old.html
+with open("products_old.html", "w", encoding="utf-8") as f:
     f.write(master_page_html)
 
 print("Process Complete! Your exact logo paths and dual-image logic are fully functional.")

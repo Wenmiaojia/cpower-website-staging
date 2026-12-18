@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
 build_catalog2026_page.py
-Builds catalogue2026.html from web_assets/catalog2026/products.json (made by
+Builds products.html (the Products page) from web_assets/catalog2026/products.json (made by
 build_catalog2026_blocks.py): one section per catalogue chapter, each product
 shown as its catalogue block with its item numbers, plus an item-number search.
 Header, footer and styles are taken from products.html so the page matches the site.
 """
 import html, json, re
 
-SRC = "products.html"
+SRC = "products_old.html"   # header, footer and styles are taken from this page
 DATA = "web_assets/catalog2026/products.json"
-OUT = "catalogue2026.html"
+OUT = "products.html"
 PILOT = False  # True keeps search engines off the page (used for the pilot)
 
 def slug(s):
@@ -43,7 +43,7 @@ for p_ in products:
     p_["name"] = fix(p_["name"]) + (" (continued)" if p_.get("continued") else "")
 
 head = base[:base.index("</head>")]
-title = "2026 Product Catalogue | CPOWER TOOLS"
+title = "Products - 2026 Catalogue | CPOWER TOOLS"
 desc = "CPOWER Tools 2026 catalogue by chapter: every product with its item numbers (CP codes), specifications and packing data."
 head = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", head)
 head = re.sub(r'(<meta name="description" content=")[^"]*', r"\g<1>" + desc, head)
@@ -154,7 +154,15 @@ script = """
       }
       input.addEventListener('input', () => run(input.value));
       input.addEventListener('keydown', e => { if (e.key === 'Enter') { const f = run(input.value); if (f) f.scrollIntoView({ behavior: 'smooth' }); } });
-      // links like catalogue2026.html?item=CP13047 open on that product
+      // links like products.html?item=CP13047 open on that product
+      const CATEGORY_TO_CHAPTER = { sockets: 'ratchet-socket-sets', bits: 'bits-bit-sets', cabinets: 'drawer-tool-cabinets',
+        pliers: 'pliers', hammers: 'hammers-axes', wrenches: 'adjustable-wrenches-spanners', screwdrivers: 'screwdrivers',
+        measuring: 'measuring-tools', flashlights: 'flashlights', shifting: 'shifting-tools' };
+      const chapter = document.getElementById(CATEGORY_TO_CHAPTER[new URLSearchParams(location.search).get('category')] || '');
+      if (chapter) {
+        chapter.scrollIntoView();
+        window.addEventListener('load', () => chapter.scrollIntoView());   // re-align once pictures above have loaded
+      }
       const want = new URLSearchParams(location.search).get('item');
       if (want) { input.value = want; const f = run(want); if (f) f.scrollIntoView(); }
     })();
@@ -169,9 +177,9 @@ page = (head + extra_css + "</head>\n" + top + """
 
   <div class="page-header">
     <div class="page-header-inner">
-      <h1 class="page-title">2026 Product Catalogue</h1>
+      <h1 class="page-title">Products &middot; 2026 Catalogue</h1>
       <div class="breadcrumbs">
-        <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="products.html">Products</a> &nbsp;/&nbsp; <span>2026 Catalogue</span>
+        <a href="index.html">Home</a> &nbsp;/&nbsp; <span>Products</span>
       </div>
     </div>
   </div>
@@ -184,6 +192,7 @@ page = (head + extra_css + "</head>\n" + top + """
   <script>lucide.createIcons();</script>
 """ + script + "</body>\n</html>\n")
 
-page = page.replace('<li><a href="catalogue2026.html">2026 Catalogue</a></li>', '<li><a href="catalogue2026.html" class="active">2026 Catalogue</a></li>')
+page = re.sub(r'<li><a href="products\.html"(?: class="active")?>Products</a></li>', '<li><a href="products.html" class="active">Products</a></li>', page, count=1)
+page = page.replace('<meta name="robots" content="noindex">\n  ', '')
 open(OUT, "w", encoding="utf-8").write(page)
 print(f"wrote {OUT}: {len(chapters)} chapters, {len(products)} products, {sum(len(p['items']) for p in products)} item numbers")
