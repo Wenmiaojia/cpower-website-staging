@@ -115,7 +115,8 @@ sidebar_html = """
       <div class="sidebar-title">News Archives</div>
       <ul class="cat-menu">
         <li><a href="news.html" style="color:var(--primary); font-weight: 700;">Latest Updates <i data-lucide="chevron-right" style="width:16px;"></i></a></li>
-        <li><a href="news_canton_2026.html">Canton Fair 2026 <i data-lucide="chevron-right" style="width:16px;"></i></a></li>
+        <li><a href="news_canton_autumn_2026.html">Autumn Canton Fair 2026 <i data-lucide="chevron-right" style="width:16px;"></i></a></li>
+        <li><a href="news_canton_2026.html">Spring Canton Fair 2026 <i data-lucide="chevron-right" style="width:16px;"></i></a></li>
         <li><a href="news_product_launch.html">2026 Product Launch <i data-lucide="chevron-right" style="width:16px;"></i></a></li>
         <li><a href="news_logistics.html">Facility Expansion <i data-lucide="chevron-right" style="width:16px;"></i></a></li>
         <li><a href="news_koln.html">Global Exhibitions <i data-lucide="chevron-right" style="width:16px;"></i></a></li>
@@ -125,6 +126,14 @@ sidebar_html = """
 
 # The News Database (Notice the varied images: Products, Logistics, Historical Fairs)
 articles = [
+    {
+        "filename": "news_canton_autumn_2026.html",
+        "title": "CPOWER at the 2026 Autumn Canton Fair",
+        "date": "OCTOBER 2026",
+        "image": "web_assets/fairs/2026_autumn_canton_fair.jpg",  # placeholder until the fair photos arrive
+        "excerpt": "CPOWER Tools exhibited our 2026 range at the 140th China Import and Export Fair (Canton Fair) in Guangzhou this autumn. Photos and highlights coming soon.",
+        "content": "<p>This autumn CPOWER Tools returned to Guangzhou for the 140th China Import and Export Fair (Canton Fair), presenting our 2026 range of hand tools, power tool accessories and hardware to distributors, wholesalers and retailers from around the world.</p><p>Visitors could explore the products in our new 2026 catalogue &mdash; now also <a href='catalogue2026.html'>online, searchable by item number</a> &mdash; and talk to our export team about OEM/ODM projects, custom packaging, logo printing and bulk orders.</p><p>Photos and highlights from the fair will be added here shortly. If we met at the fair, or you would like a quotation for any item, <a href='contact.html'>contact our team</a>.</p>"
+    },
     {
         "filename": "news_canton_2026.html",
         "title": "Unveiling 2026 Flagship Innovations at the Canton Fair",

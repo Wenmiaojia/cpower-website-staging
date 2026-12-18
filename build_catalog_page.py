@@ -74,6 +74,8 @@ CSS_STYLES = """
     .breadcrumbs { color: #94a3b8; font-size: 0.9rem; font-weight: 500; }
     .breadcrumbs a { color: white; text-decoration: none; }
     .breadcrumbs a:hover { color: var(--primary); }
+    .header-cta { display: inline-block; margin-top: 1.25rem; background: var(--primary); color: #fff; padding: 0.75rem 1.25rem; border-radius: 6px; font-weight: 700; text-decoration: none; transition: var(--transition); }
+    .header-cta:hover { background: var(--primary-hover); transform: translateY(-2px); }
 
     .banner-wrapper { max-width: 1400px; margin: 2rem auto 3rem; overflow: hidden; white-space: nowrap; position: relative; padding: 0 2rem; }
     .banner-wrapper::before, .banner-wrapper::after { content: ''; position: absolute; top: 0; width: 100px; height: 100%; z-index: 2; pointer-events: none; }
@@ -330,6 +332,7 @@ master_page_html = f"""<!DOCTYPE html>
       <div class="breadcrumbs">
         <a href="index.html">Home</a> &nbsp;/&nbsp; <span>Products</span>
       </div>
+      <a href="catalogue2026.html" class="header-cta">Browse the full 2026 Catalogue &middot; 447 products, search by item number &rarr;</a>
     </div>
   </div>
 
