@@ -196,3 +196,6 @@ page = re.sub(r'<li><a href="products\.html"(?: class="active")?>Products</a></l
 page = page.replace('<meta name="robots" content="noindex">\n  ', '')
 open(OUT, "w", encoding="utf-8").write(page)
 print(f"wrote {OUT}: {len(chapters)} chapters, {len(products)} products, {sum(len(p['items']) for p in products)} item numbers")
+
+# keep the "main site" line for search engines on rebuilt pages (see site_canonical.py)
+import site_canonical; site_canonical.apply()

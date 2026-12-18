@@ -449,3 +449,5 @@ with open("products_old.html", "w", encoding="utf-8") as f:
     f.write(master_page_html)
 
 print("Process Complete! Your exact logo paths and dual-image logic are fully functional.")
+# keep the "main site" line for search engines on rebuilt pages (see site_canonical.py)
+import site_canonical; site_canonical.apply()

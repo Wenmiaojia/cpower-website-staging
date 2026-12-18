@@ -285,3 +285,5 @@ for art in articles:
         f.write(article_page)
 
 print("SUCCESS: Rebuilt news.html and generated 4 individual article pages!")
+# keep the "main site" line for search engines on rebuilt pages (see site_canonical.py)
+import site_canonical; site_canonical.apply()

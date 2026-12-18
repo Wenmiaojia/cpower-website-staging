@@ -326,3 +326,5 @@ for i, item in enumerate(catalog):
         f.write(detail_page)
 
 print("SUCCESS: The VIP Showroom layout is live! Open 'new_products/index.html' to see the ribbons, video badges, and premium glow effects.")
+# keep the "main site" line for search engines on rebuilt pages (see site_canonical.py)
+import site_canonical; site_canonical.apply()

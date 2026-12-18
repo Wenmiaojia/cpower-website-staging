@@ -291,3 +291,5 @@ for i, item in enumerate(catalog):
         f.write(detail_page)
 
 print("SUCCESS: Pages generated using your exact layout! Open 'new_products/index.html' to verify.")
+# keep the "main site" line for search engines on rebuilt pages (see site_canonical.py)
+import site_canonical; site_canonical.apply()
