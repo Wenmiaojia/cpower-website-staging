@@ -140,7 +140,7 @@ articles = [
         "date": "APRIL 15, 2026",
         "image": "web_assets/fairs/2026_spring_canton_fair.jpg",
         "excerpt": "CPOWER Tools showcases our newest industrial-grade hand tools to global buyers at the 139th China Import and Export Fair.",
-        "content": "<p>CPOWER Tools Co., Ltd. is proud to announce our successful exhibition at the 2026 Spring Canton Fair in Guangzhou. As a leading manufacturer of industrial hardware, our booth attracted hundreds of international distributors and wholesale partners.</p><p>This year, we highlighted our expanded portfolio of heavy-duty hand tools, featuring our newly engineered push-button pump pliers, professional PU foam guns, and multi-functional bit adapters. The response from the global market has been overwhelmingly positive, leading to several major OEM tooling contracts for the North American and European sectors.</p><p>We thank all the buyers who visited our booth and look forward to forging resilient, long-term partnerships.</p>"
+        "content": "<p>CPOWER Tools & Machinery Co., Ltd. is proud to announce our successful exhibition at the 2026 Spring Canton Fair in Guangzhou. As a leading manufacturer of industrial hardware, our booth attracted hundreds of international distributors and wholesale partners.</p><p>This year, we highlighted our expanded portfolio of heavy-duty hand tools, featuring our newly engineered push-button pump pliers, professional PU foam guns, and multi-functional bit adapters. The response from the global market has been overwhelmingly positive, leading to several major OEM tooling contracts for the North American and European sectors.</p><p>We thank all the buyers who visited our booth and look forward to forging resilient, long-term partnerships.</p>"
     },
     {
         "filename": "news_product_launch.html",
@@ -160,11 +160,11 @@ articles = [
     },
     {
         "filename": "news_koln.html",
-        "title": "A Decade of European Excellence: Reflecting on the Koln Fair",
+        "title": "A Decade of European Excellence: Reflecting on the Cologne Fair",
         "date": "SEPTEMBER 05, 2025",
         "image": "web_assets/fairs/2012_koln.jpg", # Using a historical trade show photo!
         "excerpt": "Looking back at our foundational partnerships built at the Eisenwarenmesse Cologne Hardware Fair over the last decade.",
-        "content": "<p>As we prepare for our upcoming European trade missions, we take a moment to reflect on our long-standing presence at the Eisenwarenmesse Cologne Hardware Fair in Germany.</p><p>Since our early exhibitions over a decade ago, the Koln Fair has been instrumental in establishing CPOWER as a trusted manufacturer for the European market. It was here that we formed our foundational partnerships with top-tier German, British, and French hardware distributors.</p><p>Our commitment to CE compliance and ISO 9001 standards continues to make us a preferred OEM partner across Europe. We look forward to returning to Cologne and showcasing our next generation of industrial tools.</p>"
+        "content": "<p>As we prepare for our upcoming European trade missions, we take a moment to reflect on our long-standing presence at the Eisenwarenmesse Cologne Hardware Fair in Germany.</p><p>Since our early exhibitions over a decade ago, the Cologne Fair has been instrumental in establishing CPOWER as a trusted manufacturer for the European market. It was here that we formed our foundational partnerships with top-tier German, British, and French hardware distributors.</p><p>Our commitment to CE compliance and ISO 9001 standards continues to make us a preferred OEM partner across Europe. We look forward to returning to Cologne and showcasing our next generation of industrial tools.</p>"
     }
 ]
 

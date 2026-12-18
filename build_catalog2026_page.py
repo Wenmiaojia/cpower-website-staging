@@ -29,7 +29,12 @@ CHAPTER_NAMES = {"Bits & Bits Set": "Bits & Bit Sets", "Socket & Accessary": "So
                  "Jigsaw And Reciprocating Saw Blade": "Jigsaw & Reciprocating Saw Blades"}
 WORD_FIXES = [(r"\bRACHET\b", "RATCHET"), (r"\bRAWERS\b", "DRAWERS"), (r"\bDiamound\b", "Diamond"),
               (r"\bDIRLLS\b", "DRILLS"), (r"\bDirlls\b", "Drills"), (r"\bACCESSARY\b", "ACCESSORY"),
-              (r"\bLABORSAVING\b", "LABOR-SAVING")]
+              (r"\bLABORSAVING\b", "LABOR-SAVING"), (r"\bTITANNIUM\b", "TITANIUM"),
+              (r"\bEXTENSTION\b", "EXTENSION"), (r"\bFEXIBLE\b", "FLEXIBLE"), (r"\bDrun\b", "Drum"),
+              (r"\bConner\b", "Corner"), (r"\bClearn\b", "Clean"), (r"\bBunder\b", "Bender"),
+              (r"\bPTEF\b", "PTFE"), (r"\bSwidish\b", "Swedish"), (r"\bPipw\b", "Pipe"),
+              (r"\bDiameterst\b", "Diameters"), (r" -(?=[A-Z])", " - "),
+              (r"^S Type$", "Swedish Type Pipe Wrench, S Type")]
 def fix(s):
     for a, b in WORD_FIXES: s = re.sub(a, b, s)
     return s

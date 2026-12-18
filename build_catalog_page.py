@@ -35,7 +35,7 @@ os.makedirs("product_pages", exist_ok=True)
 
 def assign_category(title):
     t = str(title).lower()
-    if 'socket' in t or 'ratchet' in t or 'rachet' in t or 't bar' in t or 'extension' in t: return 'sockets'
+    if 'socket' in t or 'ratchet' in t or 'rachet' in t or 't bar' in t or 'extension' in t or 'flexible handle' in t: return 'sockets'
     if 'bit' in t: return 'bits'
     if 'cabinet' in t or 'chest' in t or 'box' in t: return 'cabinets'
     if 'plier' in t or 'cutter' in t or 'pincer' in t or 'nipper' in t or 'stripper' in t: return 'pliers'
@@ -316,7 +316,7 @@ master_page_html = f"""<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Products Directory | CPOWER TOOLS</title>
-  {head_tags('', 'Products Directory | CPOWER TOOLS', 'Browse the CPOWER Tools catalog: ratchet and socket sets, bits, pliers, hammers, wrenches, screwdrivers, measuring tools and tool cabinets for wholesale and OEM supply.')}
+  {head_tags('', 'Products Directory | CPOWER TOOLS', 'Browse the CPOWER Tools catalogue: ratchet and socket sets, bits, pliers, hammers, wrenches, screwdrivers, measuring tools and tool cabinets for wholesale and OEM supply.')}
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   {CSS_STYLES.replace('__ROOT__', '')}
@@ -328,7 +328,7 @@ master_page_html = f"""<!DOCTYPE html>
 
   <div class="page-header">
     <div class="page-header-inner">
-      <h1 class="page-title">Industrial Tool Catalog</h1>
+      <h1 class="page-title">Industrial Tool Catalogue</h1>
       <div class="breadcrumbs">
         <a href="index.html">Home</a> &nbsp;/&nbsp; <span>Products</span>
       </div>

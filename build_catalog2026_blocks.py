@@ -53,10 +53,15 @@ def titles_in(inside):
                     ("Bold" in s["font"] and 17 <= s["size"] <= 19)
                     or (s["size"] >= 20 and SKU.fullmatch(s["text"].strip())))),
                   key=lambda s: (s["bbox"][1], s["bbox"][0]))
-    lines = []                                   # join pieces of one line
+    # some pages carry a second text layer repeating part of a heading on top of it
+    # ("Tile Drill Hex Shank" over "Diamound Tile Drill Hex Shank"): drop a piece that lies inside a longer one
+    cand = [s for s in cand if not any(o is not s and abs(o["bbox"][1] - s["bbox"][1]) < 3
+                                       and o["bbox"][0] <= s["bbox"][0] + 2 and o["bbox"][2] >= s["bbox"][2] - 2
+                                       and len(o["text"].strip()) > len(s["text"].strip()) for o in cand)]
+    lines = []                                   # join pieces of one line (pieces touch; columns are further apart)
     for s in cand:
         l = lines[-1] if lines else None
-        if l and abs(s["bbox"][1] - l["y"]) < 3 and -2 <= s["bbox"][0] - l["x1"] < 30:
+        if l and abs(s["bbox"][1] - l["y"]) < 3 and -2 <= s["bbox"][0] - l["x1"] < 10:
             gap = s["bbox"][0] - l["x1"]          # a visible gap means a space; touching pieces are one word
             l["text"] += (" " if gap > 2 else "") + s["text"]
             l["x1"] = s["bbox"][2]; l["y1"] = max(l["y1"], s["bbox"][3])
