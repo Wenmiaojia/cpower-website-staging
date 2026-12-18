@@ -154,6 +154,7 @@ def get_global_header(root_path):
         <li><a href="{root_path}about.html">About us</a></li>
         <li><a href="{root_path}news.html">News</a></li>
         <li><a href="{root_path}products.html" class="active">Products</a></li>
+        <li><a href="{root_path}catalogue2026.html">2026 Catalogue</a></li>
         <li><a href="{root_path}new_products/index.html">New Products</a></li>
         <li><a href="{root_path}web_assets/docs/CPOWER_Catalogue_2026.pdf" target="_blank">Download</a></li>
         <li><a href="{root_path}contact.html">Contact us</a></li>

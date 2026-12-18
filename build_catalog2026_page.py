@@ -179,5 +179,6 @@ page = (head + extra_css + "</head>\n" + top + """
   <script>lucide.createIcons();</script>
 """ + script + "</body>\n</html>\n")
 
+page = page.replace('<li><a href="catalogue2026.html">2026 Catalogue</a></li>', '<li><a href="catalogue2026.html" class="active">2026 Catalogue</a></li>')
 open(OUT, "w", encoding="utf-8").write(page)
 print(f"wrote {OUT}: {len(chapters)} chapters, {len(products)} products, {sum(len(p['items']) for p in products)} item numbers")
