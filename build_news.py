@@ -178,7 +178,7 @@ news_index = f"""<!DOCTYPE html>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   {CSS_STYLES}
-  <link rel="stylesheet" href="web_assets/css/responsive.css">
+  <link rel="stylesheet" href="web_assets/css/responsive.css?v=2">
 </head>
 <body>
   {header_html}
@@ -249,7 +249,7 @@ for art in articles:
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   {CSS_STYLES}
-  <link rel="stylesheet" href="web_assets/css/responsive.css">
+  <link rel="stylesheet" href="web_assets/css/responsive.css?v=2">
 </head>
 <body>
   {header_html}

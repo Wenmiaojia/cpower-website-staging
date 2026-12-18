@@ -248,7 +248,7 @@ for index, row in df.iterrows():
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   {CSS_STYLES.replace('__ROOT__', '../')}
-  <link rel="stylesheet" href="../web_assets/css/responsive.css">
+  <link rel="stylesheet" href="../web_assets/css/responsive.css?v=2">
 </head>
 <body>
 
@@ -267,13 +267,28 @@ for index, row in df.iterrows():
     <aside class="sidebar">
       <div class="sidebar-title">CPOWER Categories</div>
       <ul class="cat-menu">
-        <li><a href="../products.html?category=all">All Products <i data-lucide="chevron-right"></i></a></li>
-        <li><a href="../products.html?category=sockets">Ratchet & Socket Sets <i data-lucide="chevron-right"></i></a></li>
-        <li><a href="../products.html?category=bits">Bits & Accessories <i data-lucide="chevron-right"></i></a></li>
-        <li><a href="../products.html?category=pliers">Pliers & Cutters <i data-lucide="chevron-right"></i></a></li>
-        <li><a href="../products.html?category=hammers">Hammers & Axes <i data-lucide="chevron-right"></i></a></li>
-        <li><a href="../products.html?category=wrenches">Wrenches & Spanners <i data-lucide="chevron-right"></i></a></li>
-        <li><a href="../products.html?category=screwdrivers">Screwdrivers <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html">All Products <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#ratchet-socket-sets">Ratchet Socket Sets <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#bits-bit-sets">Bits &amp; Bit Sets <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#sockets-accessories">Sockets &amp; Accessories <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#drawer-tool-cabinets">Drawer Tool Cabinets <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#pliers">Pliers <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#hammers-axes">Hammers &amp; Axes <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#adjustable-wrenches-spanners">Adjustable Wrenches &amp; Spanners <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#screwdrivers">Screwdrivers <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#measuring-tools">Measuring Tools <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#flashlights">Flashlights <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#shifting-tools">Shifting Tools <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#drills-and-hole-saws">Drills and Hole Saws <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#milling-tools">Milling Tools <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#thread-tools">Thread Tools <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#masonry-drills">Masonry Drills <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#wood-drills">Wood Drills <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#multi-purpose-drills">Multi-Purpose Drills <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#cutting-and-grinding-discs">Cutting and Grinding Discs <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#jigsaw-reciprocating-saw-blades">Jigsaw &amp; Reciprocating Saw Blades <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#vises-clamps">Vises &amp; Clamps <i data-lucide="chevron-right"></i></a></li>
+        <li><a href="../products.html#plumbing-tools">Plumbing Tools <i data-lucide="chevron-right"></i></a></li>
       </ul>
     </aside>
 
@@ -320,7 +335,7 @@ master_page_html = f"""<!DOCTYPE html>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   {CSS_STYLES.replace('__ROOT__', '')}
-  <link rel="stylesheet" href="web_assets/css/responsive.css">
+  <link rel="stylesheet" href="web_assets/css/responsive.css?v=2">
 </head>
 <body>
 

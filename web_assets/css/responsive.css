@@ -33,3 +33,9 @@ img, video, iframe { max-width: 100%; }
   footer { padding: 2rem 1rem; }
   .footer-links { gap: 0.75rem; }
 }
+
+/* Catalogue chapter list in sidebars: 21 rows, so keep rows compact and let a sticky sidebar scroll by itself */
+.sidebar .cat-menu a { padding-top: 0.4rem; padding-bottom: 0.4rem; font-size: 0.9rem; }
+@media (min-width: 1025px) {
+  .sidebar { max-height: calc(100vh - 110px); overflow-y: auto; }
+}
