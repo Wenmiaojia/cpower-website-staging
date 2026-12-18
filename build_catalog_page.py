@@ -102,6 +102,8 @@ CSS_STYLES = """
 
     .content-header { border-bottom: 2px solid var(--dark); padding-bottom: 0.5rem; margin-bottom: 2rem; }
     .content-title { font-size: 1.75rem; font-weight: 800; color: var(--dark); }
+    .content-header { scroll-margin-top: 90px; }
+    .cat-menu a.active { background: var(--bg-body); color: var(--primary); font-weight: 700; }
 
     .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
     .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; text-align: center; transition: var(--transition); display: flex; flex-direction: column; }
@@ -382,13 +384,31 @@ master_page_html = f"""<!DOCTYPE html>
       const urlParams = new URLSearchParams(window.location.search);
       let activeCategory = urlParams.get('category') || 'all';
 
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const directoryTitle = document.querySelector('.content-title');
+      const directoryHeader = document.querySelector('.content-header');
+      const labels = {{}};
+      filterBtns.forEach(btn => {{ labels[btn.getAttribute('data-filter')] = btn.textContent.trim(); }});
+
       function applyFilter(category) {{
         productCards.forEach(card => {{
           card.style.display = (category === 'all' || card.getAttribute('data-category') === category) ? 'flex' : 'none';
         }});
+        filterBtns.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-filter') === category));
+        if (directoryTitle) directoryTitle.textContent = (category !== 'all' && labels[category]) ? labels[category] : 'Complete Tool Directory';
       }}
 
       applyFilter(activeCategory);
+
+      // Arriving from a category link (e.g. the home page sidebar): jump straight to that category's products
+      if (activeCategory !== 'all' && directoryHeader) {{
+        directoryHeader.scrollIntoView();
+        let landedAt = window.scrollY;
+        window.addEventListener('load', function() {{
+          // images above may have shifted the layout; re-align unless the visitor has scrolled meanwhile
+          if (Math.abs(window.scrollY - landedAt) < 5) directoryHeader.scrollIntoView();
+        }});
+      }}
 
       document.querySelectorAll('.filter-btn').forEach(btn => {{
         btn.addEventListener('click', function(e) {{
